@@ -8,14 +8,6 @@ $posts = get_all_posts();
     <p>Постов пока нет.</p>
 <?php else: ?>
     <?php foreach ($posts as $post): ?>
-        <article>
-            <h2>
-                <a href="/post/<?= $post['slug'] ?>">
-                    <?= htmlspecialchars($post['title']) ?>
-                </a>
-            </h2>
-            <small><?= htmlspecialchars($post['date']) ?> | <?= htmlspecialchars($post['category']) ?></small>
-            <p><?= nl2br(htmlspecialchars(mb_substr($post['content'], 0, 150))) ?>...</p>
-        </article>
+        <?php require __DIR__ . '/../partials/post_card.php'; ?>
     <?php endforeach; ?>
 <?php endif; ?>

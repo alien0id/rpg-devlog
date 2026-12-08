@@ -35,3 +35,14 @@ function get_post_by_slug(string $slug): ?array
 
     return null;
 }
+
+function get_posts_by_category(string $category): array {
+    $posts = get_all_posts();
+    $categoryPosts = [];
+    foreach ($posts as $post) {
+        if ($post['category'] === $category) {
+            $categoryPosts[] = $post;
+        }
+    }
+    return $categoryPosts;
+}
