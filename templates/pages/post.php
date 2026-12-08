@@ -8,7 +8,7 @@ if ($post !== null):
 
     <small>
         <?= htmlspecialchars($post['date']) ?> ·
-        <?= htmlspecialchars($post['category']) ?>
+        <a href="/category/<?= $post['category'] ?>"><?= htmlspecialchars($post['category']) ?></a>
     </small>
 
     <p>

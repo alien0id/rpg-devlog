@@ -10,38 +10,4 @@ set_error_handler(function (int $no, string $str, string $file, int $line) {
 
 require __DIR__ . '/../src/data.php';
 require __DIR__ . '/../src/helpers.php';
-
-$url = $_SERVER['REQUEST_URI'];
-$path = parse_url($url, PHP_URL_PATH);
-
-if ($path !== '/') {
-    $path = rtrim($path, '/');
-}
-
-if (str_starts_with($path, '/post/')) {
-    $slug = substr($path, strlen('/post/'));
-
-    $post = get_post_by_slug($slug);
-
-    if ($post !== null) {
-        render('post', $post['title'], ['post' => $post]);
-    } else {
-        http_response_code(404);
-        render('404', 'Страница не найдена');
-    }
-
-    exit;
-}
-
-switch ($path) {
-    case '/':
-        render('home', 'Главная страница');
-        break;
-    case '/about':
-        render('about', 'О блоге');
-        break;
-    default:
-        http_response_code(404);
-        render('404', 'Страница не найдена');
-        break;
-}
+require __DIR__ . '/../src/routes.php';
