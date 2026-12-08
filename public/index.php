@@ -13,7 +13,6 @@ require __DIR__ . '/../src/helpers.php';
 
 $url = $_SERVER['REQUEST_URI'];
 $path = parse_url($url, PHP_URL_PATH);
-// $pathTemplates = require __DIR__ . '/../templates/pages/';
 
 if ($path !== '/') {
     $path = rtrim($path, '/');
