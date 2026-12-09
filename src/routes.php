@@ -6,6 +6,16 @@ $path = parse_url($url, PHP_URL_PATH);
 if ($path !== '/') {
     $path = rtrim($path, '/');
 }
+
+if ($path === '/admin/create' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    render('admin/create', 'Сделать пост!');
+    exit;
+}
+if ($path === '/admin/create' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    var_dump($_POST);
+    exit;
+}
+
 // POSTS
 if (str_starts_with($path, '/post/')) {
     $slug = substr($path, strlen('/post/'));
